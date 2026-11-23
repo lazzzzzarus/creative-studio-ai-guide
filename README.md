@@ -1,7 +1,7 @@
 ---
 title: The creative pro's Claude studio: a setup guide
 tier: T2 (free, shareable)
-updated: 2026-11-17
+updated: 2026-11-22
 for: composers, producers, editors, designers and other creative professionals, from first sign-in to a self-maintaining system
 ---
 
@@ -162,6 +162,7 @@ Prefer *event-driven* (run when a file appears) over polling every few minutes. 
 | Weekly audit | Monday morning | check every repo has its standard files and fresh STATE; write an AUDIT.md |
 | Script/preset backup | weekly | copy your DAW scripts and macros into a git repo |
 | Session resume | at login | reopen Claude sessions interrupted by a restart |
+| Screenshot tidy | weekly | keep screen captures in one folder (not the Desktop), filed by month; never deletes |
 | Secret scan | every commit | a global git hook (gitleaks) that blocks keys and passwords |
 
 Keep the canonical copy of each job definition in one shared-tooling repo with an install script, so a
@@ -231,6 +232,10 @@ dedicated Claude session with computer use; headless jobs to `claude -p`. Result
 See [templates/radar-starter.md](templates/radar-starter.md): three tiers of change (auto, propose, discuss),
 hard limits it can never cross, a guardrail check it can't edit, one-command rollback, and a source list
 spanning your AI tools, security and your craft.
+
+Scheduled runs have nobody there to click "allow": a site the run hasn't been approved to read just fails.
+Favor sources that come to it (newsletters in your inbox) over ones it must fetch, and have the radar list
+every source it couldn't read, so "nothing new" never hides "couldn't look".
 
 ### D · Backups that survive a bad day
 Two Time Machine (or equivalent) targets that alternate: a local drive and a NAS, reachable from outside the
