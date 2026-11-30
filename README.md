@@ -176,6 +176,15 @@ own, with a backup and a log line, and holds any change to the house rules thems
 **Watch the watchers.** Headless jobs that call Claude fail silently when the command-line sign-in expires.
 Have one job check `claude` is still logged in and alert you, instead of finding out a week later.
 
+**Fail fast, don't hang.** A background job that hits a "may I?" prompt waits for an answer that never comes.
+Recent Claude Code versions have a setting that turns such a prompt into an immediate "denied" (and another that
+blocks writes outside the job's folder). Give headless jobs their own settings file with both on, and keep your
+interactive sessions as they are.
+
+**One "needs you" page.** Once you have a handful of jobs, each with its own log and alert, the alerts become noise.
+Have one small job read every job's report (read-only) and write a single list: needs you, working, later, done.
+Make it re-check items so things you've already handled drop off by themselves, and read it from your phone.
+
 **Check:** `launchctl list | grep <your-prefix>` (macOS) lists each job, and its log shows a recent run.
 
 ---
@@ -240,6 +249,9 @@ every source it couldn't read, so "nothing new" never hides "couldn't look".
 ### D · Backups that survive a bad day
 Two Time Machine (or equivalent) targets that alternate: a local drive and a NAS, reachable from outside the
 studio over a VPN. Keep the router and NAS settings in a runbook so you can rebuild them.
+Backing up to a network share in the middle of a work session can stall the whole computer (screen and pointer
+freeze while the backup waits on the network). If you see freezes, run the local backup often and the network one
+at night only, and keep a record of when each freeze happened so you can line it up with what was running.
 
 ---
 
