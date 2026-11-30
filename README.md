@@ -252,6 +252,10 @@ studio over a VPN. Keep the router and NAS settings in a runbook so you can rebu
 Backing up to a network share in the middle of a work session can stall the whole computer (screen and pointer
 freeze while the backup waits on the network). If you see freezes, run the local backup often and the network one
 at night only, and keep a record of when each freeze happened so you can line it up with what was running.
+Timing can mislead, though: the backup may only be extra load on top of the real cause. If the screen keeps drawing
+but keyboard and pointer stop responding, also suspect the driver software for your mouse, trackball or control
+surface. Restarting that helper app is a quick test; if it fixes things, a small scheduled job can restart it before
+it builds up again, until the vendor ships a fix.
 
 ---
 
